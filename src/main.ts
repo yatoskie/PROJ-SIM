@@ -228,6 +228,7 @@
 
   function resize(): void {
     const { width, height } = canvas.getBoundingClientRect();
+    if (!width || !height) return; // the Atmosphere tab is hidden
     const ratio = window.devicePixelRatio || 1;
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
@@ -257,10 +258,12 @@
       probe = machine.altitude();
     }
 
-    Sky.draw(ctx, view, range, probe);
-    machine?.draw(ctx, view);
-    showAir();
-    showMachine();
+    if (canvas.offsetParent !== null) {
+      Sky.draw(ctx, view, range, probe);
+      machine?.draw(ctx, view);
+      showAir();
+      showMachine();
+    }
     requestAnimationFrame(frame);
   }
 

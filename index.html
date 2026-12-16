@@ -7,17 +7,23 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
+  <header class="topbar">
+    <h1>Earth Sim</h1>
+    <nav aria-label="Sections">
+      <button type="button" data-view="atmosphere">Atmosphere</button>
+      <button type="button" data-view="elements">Elements</button>
+      <button type="button" data-view="lab">Lab</button>
+    </nav>
+  </header>
+
+  <main id="view-atmosphere" class="view atmosphere">
     <div class="stage">
       <canvas id="sky" role="img" aria-label="Cross-section of Earth's atmosphere with its temperature profile"></canvas>
       <div id="ranges" class="ranges" role="group" aria-label="Altitude range"></div>
     </div>
 
     <aside>
-      <header>
-        <h1>Earth Sim</h1>
-        <p>Today's atmosphere, as a test range for simulated machines.</p>
-      </header>
+      <p class="intro">Today's atmosphere, as a test range for simulated machines.</p>
 
       <section>
         <h2>Air at <output id="probe-alt"></output></h2>
@@ -56,11 +62,75 @@
     </aside>
   </main>
 
+  <main id="view-elements" class="view elements" hidden>
+    <div class="table-side">
+      <div class="table-controls">
+        <div class="choices" role="group" aria-label="Colour the table by">
+          <button type="button" data-colour="category" aria-pressed="true">By category</button>
+          <button type="button" data-colour="state" aria-pressed="false">By state at a temperature</button>
+        </div>
+        <div id="temp-control" hidden>
+          <input id="temp-slider" type="range" min="0" max="1" step="0.0005" aria-label="Temperature">
+          <output id="temp-readout"></output>
+          <button id="room-temp" type="button">Room temperature</button>
+        </div>
+      </div>
+      <div class="scroll"><div id="ptable"></div></div>
+      <ul id="legend"></ul>
+    </div>
+    <aside id="element-detail" aria-live="polite"></aside>
+  </main>
+
+  <main id="view-lab" class="view lab" hidden>
+    <aside>
+      <h2>Put in</h2>
+      <div id="lab-presets" class="choices" role="group" aria-label="Examples"></div>
+      <ul id="lab-slots"></ul>
+      <select id="lab-add" aria-label="Add an element"><option value="">Add an element…</option></select>
+      <label class="field"><span>Air (mol)</span><input id="lab-air" type="number" min="0" step="any" value="0"></label>
+
+      <section>
+        <h2>Conditions</h2>
+        <label class="field"><span>Temperature (°C)</span><input id="lab-temp" type="number" step="any" value="25"></label>
+        <label class="field"><span>Pressure (kPa)</span><input id="lab-pressure" type="number" min="0" step="any" value="101.325"></label>
+        <div class="field">
+          <label for="lab-altitude">Or use the air at (km)</label>
+          <span class="pair"><input id="lab-altitude" type="number" min="0" max="80" step="any" value="10"><button id="lab-use-air" type="button">Use</button></span>
+        </div>
+        <fieldset>
+          <legend>While it reacts</legend>
+          <label><input type="radio" name="lab-mode" value="hold" checked> Hold it at this temperature</label>
+          <label><input type="radio" name="lab-mode" value="insulated"> Insulate it and let it heat itself</label>
+        </fieldset>
+      </section>
+
+      <button id="lab-run" type="button" class="primary wide">Run reaction</button>
+      <p id="lab-message" role="status"></p>
+    </aside>
+
+    <div class="output">
+      <div class="chamber">
+        <canvas id="lab-canvas" role="img" aria-label="Animated view of the particles in the reaction chamber"></canvas>
+        <p id="lab-caption"></p>
+      </div>
+      <div id="lab-results" aria-live="polite"></div>
+      <div id="lab-combos"></div>
+    </div>
+  </main>
+
+  <script src="data/elements.js"></script>
+  <script src="data/thermo.js"></script>
   <script src="dist/atmosphere.js"></script>
   <script src="dist/machine.js"></script>
   <script src="dist/sky.js"></script>
   <!-- add your machines here -->
   <script src="dist/machines/drop-test.js"></script>
   <script src="dist/main.js"></script>
+  <script src="dist/chem/equilibrium.js"></script>
+  <script src="dist/chem/names.js"></script>
+  <script src="dist/chamber.js"></script>
+  <script src="dist/elements.js"></script>
+  <script src="dist/lab.js"></script>
+  <script src="dist/router.js"></script>
 </body>
 </html>
