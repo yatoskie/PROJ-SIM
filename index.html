@@ -82,6 +82,12 @@
   </main>
 
   <main id="view-lab" class="view lab" hidden>
+    <div class="devices">
+      <div id="device-list" class="device-list" role="group" aria-label="Lab equipment"></div>
+      <p id="device-description" class="device-description"></p>
+    </div>
+
+    <div id="bench-chamber" class="bench">
     <aside>
       <h2>Put in</h2>
       <div id="lab-presets" class="choices" role="group" aria-label="Examples"></div>
@@ -116,10 +122,15 @@
       <div id="lab-results" aria-live="polite"></div>
       <div id="lab-combos"></div>
     </div>
+    </div>
   </main>
+
+  <div id="device-tip" class="device-tip" role="tooltip" hidden></div>
 
   <script src="data/elements.js"></script>
   <script src="data/thermo.js"></script>
+  <script src="data/spectra.js"></script>
+  <script src="data/isotopes.js"></script>
   <script src="dist/atmosphere.js"></script>
   <script src="dist/machine.js"></script>
   <script src="dist/sky.js"></script>
@@ -131,6 +142,15 @@
   <script src="dist/chamber.js"></script>
   <script src="dist/elements.js"></script>
   <script src="dist/lab.js"></script>
+  <script src="dist/devices/kit.js"></script>
+  <!-- lab equipment, in the order it appears in the selector -->
+  <script src="dist/devices/bunsen.js"></script>
+  <script src="dist/devices/spectroscope.js"></script>
+  <script src="dist/devices/furnace.js"></script>
+  <script src="dist/devices/calorimeter.js"></script>
+  <script src="dist/devices/electrolysis.js"></script>
+  <script src="dist/devices/mass-spec.js"></script>
+  <script src="dist/devices/geiger.js"></script>
   <script src="dist/router.js"></script>
 </body>
 </html>

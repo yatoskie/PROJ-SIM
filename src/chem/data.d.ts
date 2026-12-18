@@ -34,3 +34,10 @@ interface SpeciesRecord {
 
 declare const ELEMENT_DATA: ElementInfo[];
 declare const THERMO_DATA: SpeciesRecord[];
+
+/** Emission lines per element: [wavelength in air (nm), NIST relative intensity]. From data/spectra.js. */
+declare const SPECTRA_DATA: Record<string, [number, number][]>;
+/** Natural isotopes per element: [mass number, mass (u), abundance (%)]. From data/isotopes.js. */
+declare const ISOTOPE_DATA: Record<string, [number, number, number][]>;
+/** Half-lives per nuclide: [value, unit, seconds]. From data/isotopes.js. */
+declare const HALF_LIFE_DATA: Record<string, [number, string, number]>;

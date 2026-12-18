@@ -106,7 +106,7 @@ var Elements;
       ${Chem.supported.has(e.s) ? "" : `<p class="note">NASA's reaction data doesn't cover ${e.name.toLowerCase()}. The Lab can list its possible compounds, but it can't calculate a reaction with it.</p>`}`;
         panel.querySelector("button").addEventListener("click", () => {
             Lab.add(e.s);
-            App.show("lab");
+            App.show("lab/chamber");
         });
     }
     function render() {

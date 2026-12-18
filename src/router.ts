@@ -1,20 +1,24 @@
-/** Switches between the Atmosphere, Elements and Lab tabs. */
+/** Switches between the Atmosphere, Elements and Lab tabs, and between devices in the Lab (#lab/geiger). */
 namespace App {
   const names = ["atmosphere", "elements", "lab"];
 
-  export function show(name: string): void {
-    const view = names.includes(name) ? name : "atmosphere";
+  export function show(path: string): void {
+    const [first = "", device] = path.split("/");
+    const view = names.includes(first) ? first : "atmosphere";
     for (const n of names) {
       document.getElementById(`view-${n}`)!.hidden = n !== view;
       document.querySelector(`[data-view="${n}"]`)!.setAttribute("aria-current", String(n === view));
     }
+    if (view === "lab") Devices.select(device ?? Devices.current());
+    const address = view === "lab" && Devices.current() !== "chamber" ? `lab/${Devices.current()}` : view;
     try {
-      history.replaceState(null, "", `#${view}`);
+      history.replaceState(null, "", `#${address}`);
     } catch {
       // some embedded previews don't allow touching the URL; the tabs still work
     }
   }
 
+  Devices.start();
   document.querySelectorAll<HTMLButtonElement>("[data-view]").forEach((button) => {
     button.addEventListener("click", () => show(button.dataset["view"]!));
   });
